@@ -1,0 +1,129 @@
+
+/* Estilos profesionales y amigables para el formulario */
+:root{
+	--bg: #f4f7fb;
+	--card: #ffffff;
+	--primary: #2C7BE5;
+	--primary-600: #235fbd;
+	--muted: #6b7280;
+	--accent: #e9f2ff;
+	--shadow: 0 6px 22px rgba(44,123,229,0.08);
+	--radius: 12px;
+}
+
+*{box-sizing: border-box}
+html,body{height:100%}
+body{
+	margin:0;
+    width: 100%;
+	font-family: 'Poppins', 'Lato', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+	background: linear-gradient(180deg, var(--bg) 0%, #eef4fb 100%);
+	color:#1f2937;
+	-webkit-font-smoothing:antialiased;
+	display:flex;
+    flex-direction:column;
+	align-items:center;
+	justify-content:center;
+	padding:40px 20px;
+}
+
+#logo-pag{
+    display:block;
+    margin:0 auto 32px auto;
+    width:120px;
+    height:auto;
+}
+
+header,footer{
+    text-align: center;
+    width: 400px;
+    margin: 30px auto 0 auto;
+    color: hsla(0, 0%, 23%, 0.461);
+    font-family: "Poppins", sans-serif;
+    font-size: 18px;
+}
+
+.Formulario{
+	width:100%;
+	max-width:620px;
+	background:var(--card);
+	border-radius:var(--radius);
+	padding:28px 28px;
+	box-shadow:var(--shadow);
+	border: 1px solid rgba(15,23,42,0.04);
+}
+
+.titulo{margin-bottom:18px;text-align:center}
+.titulo h1{
+	margin:0;
+	font-size:1.5rem;
+	color:var(--primary-600);
+	letter-spacing: -0.2px;
+	font-weight:600;
+}
+
+.contenedor{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.contenedor label{font-size:0.95rem;color:var(--muted)}
+
+/* Inputs y selects */
+input[type=number], select{
+	width:100%;
+	padding:12px 14px;
+	border-radius:10px;
+	border:1px solid rgba(15,23,42,0.06);
+	background:linear-gradient(180deg, #ffffff, #fbfdff);
+	font-size:1rem;
+	color: #0f1724;
+	transition:box-shadow .18s ease, border-color .18s ease, transform .08s ease;
+}
+
+input[type=number]:focus, select:focus{
+	outline:none;
+	border-color:var(--primary);
+	box-shadow: 0 6px 18px rgba(44,123,229,0.12);
+	transform:translateY(-1px);
+}
+
+/* Quitar flechas de input number en algunos navegadores */
+input[type=number]::-webkit-outer-spin-button,
+input[type=number]::-webkit-inner-spin-button{
+	-webkit-appearance: none;
+	margin: 0;
+}
+input[type=number]{
+	-webkit-appearance: textfield;
+	-moz-appearance: textfield;
+	appearance: textfield;
+}
+
+.contenedor.moneda{flex-direction:row;align-items:center;gap:12px}
+.contenedor.moneda select{flex:1}
+.contenedor.moneda label{white-space:nowrap}
+
+/* Botón */
+input[type=button]{
+	display:inline-block;
+	width:100%;
+	padding:12px 14px;
+	border-radius:10px;
+	border:none;
+	background:var(--primary);
+	color:#fff;
+	font-size:1rem;
+	font-weight:600;
+	cursor:pointer;
+	box-shadow: 0 8px 20px rgba(44,123,229,0.12);
+	transition:transform .12s ease, box-shadow .12s ease, background .12s ease;
+}
+input[type=button]:hover{background:var(--primary-600);transform:translateY(-2px)}
+input[type=button]:active{transform:translateY(0)}
+
+/* Responsivo */
+@media (max-width:520px){
+	.Formulario{padding:20px}
+	.contenedor.moneda{flex-direction:column;align-items:stretch}
+	.titulo h1{font-size:1.25rem}
+}
+
+/* Pequeños detalles */
+select{appearance:none;background-image:linear-gradient(45deg, transparent 50%, #7b879b 50%),linear-gradient(135deg, #7b879b 50%, transparent 50%);background-position:calc(100% - 18px) calc(1em + 2px), calc(100% - 13px) calc(1em + 2px);background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:38px}
